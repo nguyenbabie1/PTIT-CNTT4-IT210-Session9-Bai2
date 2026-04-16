@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2 th:if="${guestName == 'Khách lạ'}">
+    Chào khách lạ
+</h2>
+
+<h2 th:if="${guestName != 'Khách lạ'}">
+    Chào mừng <span th:text="${guestName}"></span> trở lại!
+</h2>
+
+<hr>
+
+<h3>Nhập tên (giả lập mua hàng lần đầu)</h3>
+
+<form th:action="@{/save-name}" method="post">
+    <input type="text" name="name" placeholder="Nhập tên của bạn"/>
+    <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>
